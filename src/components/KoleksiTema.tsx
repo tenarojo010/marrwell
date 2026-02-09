@@ -1,70 +1,204 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Camera, CameraOff, Gem, Sparkles, Flower2, Clock, Landmark, Moon } from 'lucide-react';
+import { Camera, CameraOff, Gem, Clock, Flower2, Landmark, Moon, Sparkles, ExternalLink, MessageCircle } from 'lucide-react';
 
 const KoleksiTema = () => {
-  const [activeCategory, setActiveCategory] = useState('Signature Photo');
+  const [activeCategory, setActiveCategory] = useState('Semua');
 
   const categories = [
-    { name: 'Signature Photo', icon: Camera },
-    { name: 'Signature No Photo', icon: CameraOff },
-    { name: 'Luxury Minimalist', icon: Gem },
-    { name: 'Modern Elegant', icon: Sparkles },
+    { name: 'Semua', icon: Sparkles },
+    { name: 'Spesial Foto', icon: Camera },
+    { name: 'Spesial Tanpa Foto', icon: CameraOff },
+    { name: 'Minimalist Luxury', icon: Gem },
+    { name: 'Premium Vintage', icon: Clock },
     { name: 'Romantic Floral', icon: Flower2 },
-    { name: 'Classic Vintage', icon: Clock },
-    { name: 'Cultural / Adat', icon: Landmark },
+    { name: 'Adat', icon: Landmark },
     { name: 'Islamic Elegant', icon: Moon },
   ];
 
-  const themesData: Record<string, { name: string; description: string; gradient: string }[]> = {
-    'Signature Photo': [
-      { name: 'Golden Memories', description: 'Elegan dengan galeri foto premium', gradient: 'from-gold-champagne/30 to-emerald-deep/20' },
-      { name: 'Love Portrait', description: 'Showcase foto pasangan yang romantis', gradient: 'from-emerald-deep/30 to-sage-soft/30' },
-      { name: 'Timeless Moments', description: 'Abadikan momen indah Anda', gradient: 'from-brown-mocha/20 to-gold-champagne/20' },
-    ],
-    'Signature No Photo': [
-      { name: 'Pure Elegance', description: 'Minimalis tanpa foto, penuh makna', gradient: 'from-emerald-deep/20 to-sage-soft/20' },
-      { name: 'Simple Luxury', description: 'Sederhana namun mewah', gradient: 'from-gold-champagne/20 to-brown-mocha/20' },
-      { name: 'Classic Grace', description: 'Keanggunan dalam kesederhanaan', gradient: 'from-sage-soft/30 to-emerald-deep/20' },
-    ],
-    'Luxury Minimalist': [
-      { name: 'Modern Essence', description: 'Minimalis modern yang eksklusif', gradient: 'from-charcoal/20 to-gold-champagne/30' },
-      { name: 'Premium Simplicity', description: 'Kemewahan dalam kesederhanaan', gradient: 'from-emerald-deep/30 to-ivory-warm/50' },
-      { name: 'Elite Minimal', description: 'Desain kelas atas yang clean', gradient: 'from-brown-mocha/30 to-sage-soft/20' },
-    ],
-    'Modern Elegant': [
-      { name: 'Contemporary Chic', description: 'Elegan dengan sentuhan modern', gradient: 'from-emerald-deep/30 to-gold-champagne/30' },
-      { name: 'Sophisticated Style', description: 'Gaya sophisticated yang memukau', gradient: 'from-gold-champagne/30 to-sage-soft/30' },
-      { name: 'Urban Elegance', description: 'Keanggunan urban yang stylish', gradient: 'from-brown-mocha/30 to-emerald-deep/20' },
-    ],
-    'Romantic Floral': [
-      { name: 'Garden Romance', description: 'Bunga-bunga romantis yang indah', gradient: 'from-sage-soft/40 to-gold-champagne/20' },
-      { name: 'Blooming Love', description: 'Cinta yang mekar seperti bunga', gradient: 'from-emerald-deep/20 to-sage-soft/40' },
-      { name: 'Floral Dream', description: 'Mimpi indah dengan sentuhan floral', gradient: 'from-gold-champagne/20 to-sage-soft/30' },
-    ],
-    'Classic Vintage': [
-      { name: 'Timeless Classic', description: 'Klasik yang tidak lekang waktu', gradient: 'from-brown-mocha/40 to-gold-champagne/30' },
-      { name: 'Heritage Style', description: 'Gaya heritage yang menawan', gradient: 'from-gold-champagne/30 to-brown-mocha/30' },
-      { name: 'Vintage Charm', description: 'Pesona vintage yang memesona', gradient: 'from-emerald-deep/20 to-brown-mocha/30' },
-    ],
-    'Cultural / Adat': [
-      { name: 'Traditional Elegance', description: 'Keanggunan budaya tradisional', gradient: 'from-gold-champagne/40 to-emerald-deep/30' },
-      { name: 'Cultural Heritage', description: 'Warisan budaya yang kaya', gradient: 'from-brown-mocha/30 to-gold-champagne/30' },
-      { name: 'Ethnic Luxury', description: 'Kemewahan dengan nuansa etnik', gradient: 'from-emerald-deep/30 to-brown-mocha/20' },
-    ],
-    'Islamic Elegant': [
-      { name: 'Islamic Luxury', description: 'Kemewahan dengan nilai islami', gradient: 'from-emerald-deep/40 to-gold-champagne/30' },
-      { name: 'Mosque Ornament', description: 'Ornamen masjid yang indah', gradient: 'from-gold-champagne/40 to-emerald-deep/30' },
-      { name: 'Arabic Style', description: 'Gaya arab yang elegan', gradient: 'from-brown-mocha/30 to-emerald-deep/30' },
-    ],
-  };
+  const whatsappNumber = '6281234567890';
+
+  const themesData = [
+    {
+      id: 1,
+      title: 'MARRWELL SPESIAL 01',
+      category: 'Spesial Foto',
+      image: 'https://images.pexels.com/photos/2072179/pexels-photo-2072179.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: 'BEST SELLER'
+    },
+    {
+      id: 2,
+      title: 'MARRWELL SPESIAL 02',
+      category: 'Spesial Foto',
+      image: 'https://images.pexels.com/photos/2788792/pexels-photo-2788792.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: 'NEW'
+    },
+    {
+      id: 3,
+      title: 'MARRWELL SPESIAL 03',
+      category: 'Spesial Foto',
+      image: 'https://images.pexels.com/photos/2959192/pexels-photo-2959192.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: null
+    },
+    {
+      id: 4,
+      title: 'MARRWELL ELEGANT 01',
+      category: 'Spesial Tanpa Foto',
+      image: 'https://images.pexels.com/photos/3014856/pexels-photo-3014856.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: 'POPULAR'
+    },
+    {
+      id: 5,
+      title: 'MARRWELL ELEGANT 02',
+      category: 'Spesial Tanpa Foto',
+      image: 'https://images.pexels.com/photos/265722/pexels-photo-265722.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: null
+    },
+    {
+      id: 6,
+      title: 'MARRWELL ELEGANT 03',
+      category: 'Spesial Tanpa Foto',
+      image: 'https://images.pexels.com/photos/1729797/pexels-photo-1729797.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: 'NEW'
+    },
+    {
+      id: 7,
+      title: 'MARRWELL MINIMAL 01',
+      category: 'Minimalist Luxury',
+      image: 'https://images.pexels.com/photos/1444442/pexels-photo-1444442.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: 'EXCLUSIVE'
+    },
+    {
+      id: 8,
+      title: 'MARRWELL MINIMAL 02',
+      category: 'Minimalist Luxury',
+      image: 'https://images.pexels.com/photos/2403568/pexels-photo-2403568.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: null
+    },
+    {
+      id: 9,
+      title: 'MARRWELL MINIMAL 03',
+      category: 'Minimalist Luxury',
+      image: 'https://images.pexels.com/photos/1661181/pexels-photo-1661181.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: 'BEST SELLER'
+    },
+    {
+      id: 10,
+      title: 'MARRWELL VINTAGE 01',
+      category: 'Premium Vintage',
+      image: 'https://images.pexels.com/photos/1616403/pexels-photo-1616403.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: 'CLASSIC'
+    },
+    {
+      id: 11,
+      title: 'MARRWELL VINTAGE 02',
+      category: 'Premium Vintage',
+      image: 'https://images.pexels.com/photos/1729808/pexels-photo-1729808.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: null
+    },
+    {
+      id: 12,
+      title: 'MARRWELL VINTAGE 03',
+      category: 'Premium Vintage',
+      image: 'https://images.pexels.com/photos/2526105/pexels-photo-2526105.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: 'LIMITED'
+    },
+    {
+      id: 13,
+      title: 'MARRWELL FLORAL 01',
+      category: 'Romantic Floral',
+      image: 'https://images.pexels.com/photos/2397388/pexels-photo-2397388.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: 'ROMANTIC'
+    },
+    {
+      id: 14,
+      title: 'MARRWELL FLORAL 02',
+      category: 'Romantic Floral',
+      image: 'https://images.pexels.com/photos/1030945/pexels-photo-1030945.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: null
+    },
+    {
+      id: 15,
+      title: 'MARRWELL FLORAL 03',
+      category: 'Romantic Floral',
+      image: 'https://images.pexels.com/photos/2306281/pexels-photo-2306281.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: 'NEW'
+    },
+    {
+      id: 16,
+      title: 'MARRWELL ADAT 01',
+      category: 'Adat',
+      image: 'https://images.pexels.com/photos/3014856/pexels-photo-3014856.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: 'TRADITIONAL'
+    },
+    {
+      id: 17,
+      title: 'MARRWELL ADAT 02',
+      category: 'Adat',
+      image: 'https://images.pexels.com/photos/1699895/pexels-photo-1699895.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: null
+    },
+    {
+      id: 18,
+      title: 'MARRWELL ADAT 03',
+      category: 'Adat',
+      image: 'https://images.pexels.com/photos/2959192/pexels-photo-2959192.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: 'CULTURAL'
+    },
+    {
+      id: 19,
+      title: 'MARRWELL ISLAMIC 01',
+      category: 'Islamic Elegant',
+      image: 'https://images.pexels.com/photos/2828857/pexels-photo-2828857.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: 'ISLAMIC'
+    },
+    {
+      id: 20,
+      title: 'MARRWELL ISLAMIC 02',
+      category: 'Islamic Elegant',
+      image: 'https://images.pexels.com/photos/3014856/pexels-photo-3014856.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: null
+    },
+    {
+      id: 21,
+      title: 'MARRWELL ISLAMIC 03',
+      category: 'Islamic Elegant',
+      image: 'https://images.pexels.com/photos/1729797/pexels-photo-1729797.jpeg?auto=compress&cs=tinysrgb&w=800',
+      previewLink: '#',
+      badge: 'NEW'
+    },
+  ];
+
+  const filteredThemes = activeCategory === 'Semua'
+    ? themesData
+    : themesData.filter(theme => theme.category === activeCategory);
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.08,
+        staggerChildren: 0.05,
       },
     },
   };
@@ -79,6 +213,11 @@ const KoleksiTema = () => {
         ease: 'easeOut',
       },
     },
+  };
+
+  const getWhatsAppLink = (themeName: string) => {
+    const message = encodeURIComponent(`Halo MarrWell! Saya tertarik dengan tema "${themeName}". Bisa konsultasi lebih lanjut?`);
+    return `https://wa.me/${whatsappNumber}?text=${message}`;
   };
 
   return (
@@ -161,40 +300,65 @@ const KoleksiTema = () => {
             initial="hidden"
             animate="visible"
             exit="hidden"
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            {themesData[activeCategory].map((theme, index) => (
+            {filteredThemes.map((theme) => (
               <motion.div
-                key={index}
+                key={theme.id}
                 variants={itemVariants}
                 className="group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-sage-soft/30 hover:border-gold-champagne/50"
               >
-                <div className={`h-48 bg-gradient-to-br ${theme.gradient} relative overflow-hidden`}>
-                  <div className="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-all duration-500"></div>
+                <a
+                  href={theme.previewLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block relative h-64 overflow-hidden bg-gradient-to-br from-emerald-deep/10 to-gold-champagne/10"
+                >
+                  <img
+                    src={theme.image}
+                    alt={theme.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ delay: 0.1 + index * 0.05, duration: 0.5 }}
-                      className="w-20 h-20 bg-white/30 backdrop-blur-sm rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-500"
-                    >
-                      <Sparkles className="w-10 h-10 text-emerald-deep/80" />
-                    </motion.div>
-                  </div>
+                  {theme.badge && (
+                    <div className="absolute top-4 left-4 bg-emerald-deep text-ivory-warm px-4 py-2 rounded-full font-bold text-xs uppercase tracking-widest shadow-lg">
+                      {theme.badge}
+                    </div>
+                  )}
 
-                  <div className="absolute top-4 right-4 bg-emerald-deep/90 backdrop-blur-sm text-ivory-warm text-xs font-semibold px-3 py-1 rounded-full">
-                    Premium
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="bg-white/90 backdrop-blur-sm rounded-full p-3">
+                      <ExternalLink className="w-6 h-6 text-emerald-deep" />
+                    </div>
                   </div>
-                </div>
+                </a>
 
                 <div className="p-6">
-                  <h3 className="text-xl font-serif font-semibold text-emerald-deep mb-2 group-hover:text-gold-champagne transition-colors duration-300">
-                    {theme.name}
+                  <h3 className="text-lg font-serif font-semibold text-emerald-deep group-hover:text-gold-champagne transition-colors duration-300 mb-4">
+                    {theme.title}
                   </h3>
-                  <p className="text-brown-mocha/80 text-sm leading-relaxed">
-                    {theme.description}
-                  </p>
+
+                  <div className="flex flex-col gap-2">
+                    <a
+                      href={theme.previewLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 bg-emerald-deep/10 text-emerald-deep px-4 py-2.5 rounded-lg font-semibold text-sm hover:bg-emerald-deep hover:text-ivory-warm transition-all duration-300"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                      <span>Lihat Contoh</span>
+                    </a>
+                    <a
+                      href={getWhatsAppLink(theme.title)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-2 bg-gold-champagne text-emerald-deep px-4 py-2.5 rounded-lg font-semibold text-sm hover:bg-gold-champagne/90 transition-all duration-300 shadow-md hover:shadow-lg"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      <span>Order via WhatsApp</span>
+                    </a>
+                  </div>
                 </div>
 
                 <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-deep via-gold-champagne to-emerald-deep transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
@@ -202,6 +366,12 @@ const KoleksiTema = () => {
             ))}
           </motion.div>
         </AnimatePresence>
+
+        {filteredThemes.length === 0 && (
+          <div className="text-center py-16">
+            <p className="text-brown-mocha text-lg">Tidak ada tema yang tersedia untuk kategori ini.</p>
+          </div>
+        )}
       </div>
     </section>
   );
